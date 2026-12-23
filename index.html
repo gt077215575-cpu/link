@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="庫存查詢 / 下單">
+<meta property="og:description" content="點開看商品">
+<title>庫存查詢 / 下單</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#f3f4f6;color:#374151;text-align:center}a{display:inline-block;margin-top:16px;padding:12px 22px;border-radius:10px;background:#c2410c;color:#fff;text-decoration:none;font-size:16px}</style>
+</head>
+<body>
+<div>正在打開商品…<br><a id="go" href="https://script.google.com/macros/s/AKfycbw3NJyZIf1HdXFpXMoiXa_O-_E46PkZKjKyMwoHQxeRx5yAgZHI4DJdc1l7YFbjuhQy/exec">沒有自動打開請按這裡</a></div>
+<script>
+/* 分享連結的中間頁:在手機 LINE 裡打開 → 走 LINE 自動登入;其他(電腦、一般瀏覽器)→ 直接到網頁。
+   只會轉到下面這兩個固定網址。這裡沒有價格、庫存、密碼或客戶資料;?s= 裡只有查詢條件。 */
+(function(){
+  var EXEC='https://script.google.com/macros/s/AKfycbw3NJyZIf1HdXFpXMoiXa_O-_E46PkZKjKyMwoHQxeRx5yAgZHI4DJdc1l7YFbjuhQy/exec';
+  var LINE='https://access.line.me/oauth2/v2.1/authorize?response_type=code&client_id=2012591141&redirect_uri='+encodeURIComponent(EXEC)+'&scope=profile%20openid&state=share.1.';
+  var url=EXEC, m=/[?&]s=([A-Za-z0-9_-]{1,900})(?:&|$)/.exec(location.search), s=m?m[1]:'', o=null;
+  try{ if(s) o=JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))); }catch(e){ o=null; }
+  if(o&&typeof o==='object'){
+    if(/\bLine\/\d/.test(navigator.userAgent)) url=LINE+s;
+    else { var a=[]; ['q','fb','fm','fk','ff','fx'].forEach(function(k){ if(typeof o[k]==='string'&&o[k]) a.push(k+'='+encodeURIComponent(o[k].substring(0,40))); }); if(a.length) url+='?'+a.join('&'); }
+  }
+  document.getElementById('go').href=url;
+  location.replace(url);
+})();
+</script>
+</body>
+</html>
