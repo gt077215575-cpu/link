@@ -22,7 +22,7 @@
   try{ if(s) o=JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))); }catch(e){ o=null; }
   if(o&&typeof o==='object'){
     if(/\bLine\/\d/.test(navigator.userAgent)) url=LINE+s;
-    else { var a=[]; ['q','fb','fm','fk','ff','fx'].forEach(function(k){ if(typeof o[k]==='string'&&o[k]) a.push(k+'='+encodeURIComponent(o[k].substring(0,40))); }); if(a.length) url+='?'+a.join('&'); }
+    else { var a=[]; ['q','fb','fm','fk','ff','fx','sh','sx','sg'].forEach(function(k){ if(typeof o[k]==='string'&&o[k]) a.push(k+'='+encodeURIComponent(o[k].substring(0,40))); }); if(a.length) url+='?'+a.join('&'); }
   }
   document.getElementById('go').href=url;
   location.replace(url);
